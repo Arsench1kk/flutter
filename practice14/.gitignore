@@ -55,3 +55,4 @@ app.*.map.json
 
 # Build-specific APKs and symbols are archived locally.
 /releases/
+/android/.kotlin/
