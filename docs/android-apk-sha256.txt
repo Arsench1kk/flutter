@@ -1,0 +1,2 @@
+b482e3b8389435f462c0b3fb3550ee1aad26e9c5c8a3817aa24cc2da2868b0ad  1.0.0+1/app-arm64-v8a-release.apk
+1910a7ee1f8faa59fbb3dcf470546f919516c439cdcba4a48ccf02793494e353  1.0.1+2/app-arm64-v8a-release.apk

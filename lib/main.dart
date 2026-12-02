@@ -38,8 +38,10 @@ Future<void> main() async {
   final CatalogueRepository catalogue;
   final ShelfRepository shelf;
   if (Env.useFakes) {
-    catalogue = FakeCatalogueRepository(offline: Env.simulateOffline);
-    shelf = FakeShelfRepository();
+    catalogue = FakeCatalogueRepository(offline: Env.simulateOffline)
+      ..failNext = Env.failFirstRequest ? const ServerException(503) : null;
+    shelf = FakeShelfRepository()
+      ..failNext = Env.failFirstRequest ? const NoConnectionException() : null;
   } else {
     final transport = createTransport();
     catalogue = HttpCatalogueRepository(

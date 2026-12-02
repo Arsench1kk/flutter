@@ -8,6 +8,7 @@ abstract final class Env {
   );
   static const useFakes = bool.fromEnvironment('USE_FAKES');
   static const simulateOffline = bool.fromEnvironment('FAKE_OFFLINE');
+  static const failFirstRequest = bool.fromEnvironment('FAKE_FAIL_FIRST');
   static const _shelfOrigin = String.fromEnvironment('SHELF_ORIGIN');
 
   static Uri? get shelfOrigin {

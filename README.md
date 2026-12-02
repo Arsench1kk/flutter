@@ -14,7 +14,7 @@ flutter pub get
 flutter run --dart-define=USE_FAKES=true
 ```
 
-Demo sign-in is `reader@example.com` with `read1234`. Fake repositories run without an internet connection. Fake shelf edits last for the running process. Try `--dart-define=FAKE_OFFLINE=true` along with `USE_FAKES=true` to demonstrate a simulated stale catalogue.
+Demo sign-in is `reader@example.com` with `read1234`. Fake repositories run without an internet connection. Fake shelf edits last for the running process. Try `--dart-define=FAKE_OFFLINE=true` along with `USE_FAKES=true` to demonstrate a simulated stale catalogue. Use `flutter run --dart-define-from-file=env/defence.errors.json` for a first catalogue 503 and a first shelf connection failure. Retry loads the fixture data. Read the [defence guide](docs/defence.md) for a walkthrough and likely questions.
 
 For the live catalogue and a local shelf, start the mock in a second terminal:
 
@@ -45,13 +45,13 @@ $ flutter analyze --no-pub
 No issues found!
 
 $ dart format --output=none --set-exit-if-changed .
-Formatted 53 files (0 changed).
+Formatted 54 files (0 changed).
 
 $ flutter test --no-pub -r expanded
-00:02 +23: All tests passed!
+00:04 +24: All tests passed!
 ```
 
-`./tool/check_layers.sh` exits successfully with no output. The tests use fakes, MockClient and temporary test fixtures. See the [Postman collection](docs/reading-shelf.postman_collection.json), the [Newman transcript](docs/newman-run.txt) and its [catalogue](docs/newman-catalogue.png) and [CRUD](docs/newman-shelf.png) response captures, [package decisions](docs/packages.md) and the [stack trace exercise](docs/trace.md).
+`./tool/check_layers.sh` exits successfully with no output. The tests use fakes, MockClient and temporary test fixtures. The Android emulator also ran live Open Library search, local shelf creation and editing, and an [offline cold start](docs/offline.png) from the catalogue cache. The [login screen](docs/ios-login.png) launched on the iOS simulator. See the [Postman collection](docs/reading-shelf.postman_collection.json), the [Newman transcript](docs/newman-run.txt) and its [catalogue](docs/newman-catalogue.png) and [CRUD](docs/newman-shelf.png) response captures, [package decisions](docs/packages.md) and the [stack trace exercise](docs/trace.md).
 
 ## Team
 
@@ -85,21 +85,21 @@ flutter build apk --release --split-per-abi --obfuscate \
   --dart-define=SHELF_ORIGIN=https://your-mock.example/api/v1
 ```
 
-The app uses a demo session for class. The mock shelf is a shared educational dataset with no server-side account isolation. The signed defence APK uses `env/defence.json` to run offline. Signing properties belong in the ignored Android `key.properties`. Supply `storeFile`, `storePassword`, `keyAlias` and `keyPassword` for your own upload key.
+The app uses a demo session for class. The mock shelf is a shared educational dataset with no server-side account isolation. The signed defence APK uses `env/defence.json` to run offline. The builds use the existing course upload certificate. Signing properties belong in the ignored Android `key.properties`. Supply `storeFile`, `storePassword`, `keyAlias` and `keyPassword` for your own upload key.
 
 ### Pre-release checklist
 
 - [x] Reverse-domain app ID and Flutter SDK defaults · `kz.arsench1kk.readingshelf` in [build.gradle.kts](android/app/build.gradle.kts).
 - [x] Version and build configured · [pubspec.yaml](pubspec.yaml).
 - [x] Signing files excluded · [.gitignore](.gitignore) and [Android ignores](android/.gitignore).
-- [x] Release certificate verified against the APK · [public certificate](docs/upload-certificate.txt) and [v1.0.0 APK signature](docs/signed-v1.0.0.txt).
+- [x] Release certificate verified against the APK · [public certificate](docs/upload-certificate.txt) and both APK signatures ([1.0.0](docs/signed-v1.0.0.txt), [1.0.1](docs/signed-v1.0.1.txt)).
 - [ ] Upload key backed up off-device · no external destination available.
 - [x] Production and defence presets present · [production](env/prod.json) and [defence](env/defence.json).
 - [ ] Live CRUD over a hosted HTTPS endpoint · local CRUD covered by [Newman](docs/newman-run.txt).
 - [ ] About screen verified in a signed build.
 - [x] Environment constants centralized · [env.dart](lib/core/env.dart). No runtime host switch is exposed.
 - [x] Custom adaptive icon, native splash and app name · [branding](assets/branding) and [main manifest](android/app/src/main/AndroidManifest.xml).
-- [x] Split APK and symbols archived for v1.0.0 · local `releases/1.0.0+1/`.
+- [x] Split APK and symbols archived per version · local `releases/1.0.0+1/` and `releases/1.0.1+2/`. See [APK digests](docs/android-apk-sha256.txt).
 - [ ] Two GitHub Releases with attached ARM64 APKs.
 - [x] Static analysis, formatter, offline tests and layer check · results above.
 - [ ] Install from release file on a physical Android phone over mobile data · Android hardware unavailable.
