@@ -1,0 +1,4 @@
+{
+  "ENV": "production",
+  "CATALOGUE_HOST": "openlibrary.org"
+}

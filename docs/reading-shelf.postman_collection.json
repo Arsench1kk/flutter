@@ -1,0 +1,165 @@
+{
+  "info": {
+    "name": "Lab 02 • Reading Shelf",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "shelfOrigin",
+      "value": "http://127.0.0.1:3000"
+    },
+    {
+      "key": "entryId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Catalogue search with nested editions",
+      "request": {
+        "method": "GET",
+        "url": "https://openlibrary.org/search.json?q=the%20hobbit&fields=key,title,author_name,first_publish_year,editions,editions.key,editions.title&limit=2"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read shelf",
+      "request": {
+        "method": "GET",
+        "url": "{{shelfOrigin}}/shelf"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create entry",
+      "request": {
+        "method": "POST",
+        "url": "{{shelfOrigin}}/shelf",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"workKey\": \"/works/OL27482W\",\n  \"title\": \"The Hobbit\",\n  \"status\": \"Reading\",\n  \"pagesRead\": 10,\n  \"targetDate\": \"2027-01-15\",\n  \"review\": \"Postman verification\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('entryId', pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read entry",
+      "request": {
+        "method": "GET",
+        "url": "{{shelfOrigin}}/shelf/{{entryId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update entry",
+      "request": {
+        "method": "PUT",
+        "url": "{{shelfOrigin}}/shelf/{{entryId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"workKey\": \"/works/OL27482W\",\n  \"title\": \"The Hobbit\",\n  \"status\": \"Reading\",\n  \"pagesRead\": 42,\n  \"targetDate\": \"2027-01-15\",\n  \"review\": \"Postman verification\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete entry",
+      "request": {
+        "method": "DELETE",
+        "url": "{{shelfOrigin}}/shelf/{{entryId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read deleted entry",
+      "request": {
+        "method": "GET",
+        "url": "{{shelfOrigin}}/shelf/{{entryId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+Owner: CN=Users Android Upload, O=Arsench1kk, C=KZ
+Issuer: CN=Users Android Upload, O=Arsench1kk, C=KZ
+Serial number: d5fcfb041084c526
+Valid from: Tue Dec 01 22:37:04 GMT+05:00 2026 until: Sat Apr 18 22:37:04 GMT+05:00 2054
+Certificate fingerprints:
+	 SHA1: AA:E7:CC:FB:B5:37:79:B1:E3:DA:C7:0A:89:B0:0C:83:F4:FE:29:1E
+	 SHA256: CE:05:65:BC:76:99:78:6A:2B:F1:B5:21:20:6D:35:C6:62:33:E3:E9:CE:8F:4D:55:B3:9E:3C:E9:0D:74:15:42
+Signature algorithm name: SHA384withRSA
+Subject Public Key Algorithm: 2048-bit RSA key
+Version: 3
+
+Extensions:
+
+#1: ObjectId: 2.5.29.14 Criticality=false
+SubjectKeyIdentifier [
+KeyIdentifier [
+0000: 5F D3 06 EC A1 45 7E FA   99 77 2A 95 AE 2E A3 3D  _....E...w*....=
+0010: 85 73 DC EC                                        .s..
+]
+]

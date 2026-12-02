@@ -1,0 +1,51 @@
+newman
+
+Lab 02 • Reading Shelf
+
+→ Catalogue search with nested editions
+  GET https://openlibrary.org/search.json?q=the%20hobbit&fields=key,title,author_name,first_publish_year,editions,editions.key,editions.title&limit=2 [200 OK, 975B, 1861ms]
+  ✓  HTTP 200
+
+→ Read shelf
+  GET http://127.0.0.1:3000/shelf [200 OK, 584B, 11ms]
+  ✓  HTTP 200
+
+→ Create entry
+  POST http://127.0.0.1:3000/shelf [201 Created, 560B, 4ms]
+  ✓  HTTP 201
+
+→ Read entry
+  GET http://127.0.0.1:3000/shelf/lfGuPTl7OQs [200 OK, 555B, 2ms]
+  ✓  HTTP 200
+
+→ Update entry
+  PUT http://127.0.0.1:3000/shelf/lfGuPTl7OQs [200 OK, 555B, 3ms]
+  ✓  HTTP 200
+
+→ Delete entry
+  DELETE http://127.0.0.1:3000/shelf/lfGuPTl7OQs [200 OK, 555B, 3ms]
+  ✓  HTTP 200
+
+→ Read deleted entry
+  GET http://127.0.0.1:3000/shelf/lfGuPTl7OQs [404 Not Found, 397B, 1ms]
+  ✓  HTTP 404
+
+┌─────────────────────────┬────────────────────┬────────────────────┐
+│                         │           executed │             failed │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              iterations │                  1 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│                requests │                  7 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│            test-scripts │                  7 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│      prerequest-scripts │                  0 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              assertions │                  7 │                  0 │
+├─────────────────────────┴────────────────────┴────────────────────┤
+│ total run duration: 1978ms                                        │
+├───────────────────────────────────────────────────────────────────┤
+│ total data received: 1.65kB (approx)                              │
+├───────────────────────────────────────────────────────────────────┤
+│ average response time: 269ms [min: 1ms, max: 1861ms, s.d.: 649ms] │
+└───────────────────────────────────────────────────────────────────┘
