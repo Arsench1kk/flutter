@@ -14,7 +14,7 @@ flutter pub get
 flutter run --dart-define=USE_FAKES=true
 ```
 
-Demo sign-in is `reader@example.com` with `read1234`. Fake repositories run without an internet connection. Fake shelf edits last for the running process. Try `--dart-define=FAKE_OFFLINE=true` along with `USE_FAKES=true` to demonstrate a simulated stale catalogue. Use `flutter run --dart-define-from-file=env/defence.errors.json` for a first catalogue 503 and a first shelf connection failure. Retry loads the fixture data. Read the [defence guide](docs/defence.md) for a walkthrough and likely questions.
+Demo sign-in is `reader@example.com` with `read1234`. Fake repositories run without an internet connection. With the Flutter SDK and packages cached, use `flutter pub get --offline` followed by `flutter run --no-pub --dart-define=USE_FAKES=true` on the defence machine. Fake shelf edits last for the running process. Try `--dart-define=FAKE_OFFLINE=true` along with `USE_FAKES=true` to demonstrate a simulated stale catalogue. Use `flutter run --dart-define-from-file=env/defence.errors.json` for a first catalogue 503 and a first shelf connection failure. Retry loads the fixture data. Read the [defence guide](docs/defence.md) for a walkthrough and likely questions.
 
 For the live catalogue and a local shelf, start the mock in a second terminal:
 
@@ -51,7 +51,7 @@ $ flutter test --no-pub -r expanded
 00:04 +24: All tests passed!
 ```
 
-`./tool/check_layers.sh` exits successfully with no output. The tests use fakes, MockClient and temporary test fixtures. The Android emulator also ran live Open Library search, local shelf creation and editing, and an [offline cold start](docs/offline.png) from the catalogue cache. The [login screen](docs/ios-login.png) launched on the iOS simulator. See the [Postman collection](docs/reading-shelf.postman_collection.json), the [Newman transcript](docs/newman-run.txt) and its [catalogue](docs/newman-catalogue.png) and [CRUD](docs/newman-shelf.png) response captures, [package decisions](docs/packages.md) and the [stack trace exercise](docs/trace.md).
+`./tool/check_layers.sh` exits successfully with no output. The tests use fakes, MockClient and temporary test fixtures. The Android emulator also ran live Open Library search, local shelf creation and editing, an [offline cold start](docs/offline.png) from the catalogue cache, and [camera denial](docs/camera-denied.png). Both signed APKs were installed in airplane mode. The update retained the session and signing out returned to login after a cold start. The [login screen](docs/ios-login.png) launched on the iOS simulator. See the [Postman collection](docs/reading-shelf.postman_collection.json), the [Newman transcript](docs/newman-run.txt) and its [catalogue](docs/newman-catalogue.png) and [CRUD](docs/newman-shelf.png) response captures, [package decisions](docs/packages.md) and the [stack trace exercise](docs/trace.md).
 
 ## Team
 
@@ -96,10 +96,10 @@ The app uses a demo session for class. The mock shelf is a shared educational da
 - [ ] Upload key backed up off-device · no external destination available.
 - [x] Production and defence presets present · [production](env/prod.json) and [defence](env/defence.json).
 - [ ] Live CRUD over a hosted HTTPS endpoint · local CRUD covered by [Newman](docs/newman-run.txt).
-- [ ] About screen verified in a signed build.
+- [x] About screen verified in a signed build · [Android 1.0.1 (2), release, defence](docs/about-release.png).
 - [x] Environment constants centralized · [env.dart](lib/core/env.dart). No runtime host switch is exposed.
 - [x] Custom adaptive icon, native splash and app name · [branding](assets/branding) and [main manifest](android/app/src/main/AndroidManifest.xml).
 - [x] Split APK and symbols archived per version · local `releases/1.0.0+1/` and `releases/1.0.1+2/`. See [APK digests](docs/android-apk-sha256.txt).
-- [ ] Two GitHub Releases with attached ARM64 APKs.
+- [x] Two GitHub Releases with attached ARM64 APKs · [v1.0.0](https://github.com/Arsench1kk/reading-shelf-lab02/releases/tag/v1.0.0) and [v1.0.1](https://github.com/Arsench1kk/reading-shelf-lab02/releases/tag/v1.0.1). Both GitHub asset digests match the local files.
 - [x] Static analysis, formatter, offline tests and layer check · results above.
 - [ ] Install from release file on a physical Android phone over mobile data · Android hardware unavailable.
