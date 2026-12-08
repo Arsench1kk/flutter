@@ -1,0 +1,5 @@
+{
+  "ENV": "defence",
+  "USE_FAKES": true,
+  "FAKE_FAIL_FIRST": true
+}

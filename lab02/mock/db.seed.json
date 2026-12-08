@@ -1,0 +1,13 @@
+{
+  "shelf": [
+    {
+      "id": "demo",
+      "workKey": "/works/OL27482W",
+      "title": "The Hobbit",
+      "status": "Reading",
+      "pagesRead": 48,
+      "targetDate": "2027-01-15",
+      "review": "Start with chapter four next time."
+    }
+  ]
+}
