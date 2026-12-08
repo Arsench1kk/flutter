@@ -59,3 +59,4 @@ When the repository root is open in IntelliJ IDEA, select the matching shared ru
 - [`practice14/`](practice14/) — Android signing, build environments, branding, and the Users release.
 - [`practice15/`](practice15/) — interview answers, portfolio review, and three live-coding warm-ups.
 - [`lab01/`](lab01/) — Campus Events app with models, adaptive event browser, registration, form validation, navigation and themes.
+- [`lab02/`](lab02/) — Reading Shelf app with Open Library search, shelf CRUD and an offline defence mode.

@@ -100,6 +100,6 @@ The app uses a demo session for class. The mock shelf is a shared educational da
 - [x] Environment constants centralized · [env.dart](lib/core/env.dart). No runtime host switch is exposed.
 - [x] Custom adaptive icon, native splash and app name · [branding](assets/branding) and [main manifest](android/app/src/main/AndroidManifest.xml).
 - [x] Split APK and symbols archived per version · local `releases/1.0.0+1/` and `releases/1.0.1+2/`. See [APK digests](docs/android-apk-sha256.txt).
-- [x] Two GitHub Releases with attached ARM64 APKs · [v1.0.0](https://github.com/Arsench1kk/reading-shelf-lab02/releases/tag/v1.0.0) and [v1.0.1](https://github.com/Arsench1kk/reading-shelf-lab02/releases/tag/v1.0.1). Both GitHub asset digests match the local files.
+- [x] Two GitHub Releases with attached ARM64 APKs · [lab02-v1.0.0](https://github.com/Arsench1kk/flutter/releases/tag/lab02-v1.0.0) and [lab02-v1.0.1](https://github.com/Arsench1kk/flutter/releases/tag/lab02-v1.0.1). See the [APK SHA-256 checksums](docs/android-apk-sha256.txt).
 - [x] Static analysis, formatter, offline tests and layer check · results above.
 - [ ] Install from release file on a physical Android phone over mobile data · Android hardware unavailable.
